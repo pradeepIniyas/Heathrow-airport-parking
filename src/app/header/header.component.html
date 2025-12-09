@@ -1,1 +1,74 @@
-<p>header works!</p>
+<div class="header">
+  <a class="brand-text" routerLink="/home" (click)="toggleNavbar()">
+    <img
+      src="../../assets/images/heathrow logo.png"
+      class="brand-title"
+      alt="Heathrow valet parking logo"
+    />
+    <!-- <div class="brand-text">
+      <div class="brand-title">HEATHROW</div>
+      <div class="brand-subtitle">VALET PARKING</div>
+    </div> -->
+  </a>
+
+  <div class="contact-phone">
+    <a href="tel:+442382250406" class="phone-link">
+      <span class="phone-icon" aria-hidden="true"></span>
+      +44 2382250406
+    </a>
+  </div>
+
+  <div class="menu-icon" id="menu-icon" (click)="toggleNavbar()">
+    <span class="bar" [ngClass]="{ change: navbarOpen }"></span>
+    <span class="bar" [ngClass]="{ change: navbarOpen }"></span>
+    <span class="bar" [ngClass]="{ change: navbarOpen }"></span>
+  </div>
+
+  <nav class="navbar" [ngClass]="{ open: navbarOpen }">
+    <a class="phone-link mobile-phone" href="tel:+442382250406" (click)="toggleNavbar()">
+      <span class="phone-icon" aria-hidden="true"></span>
+      +44 2382250406
+    </a>
+    <a [routerLink]="['/home']" [class.active]="isActive('/home')" (click)="toggleNavbar()">Home</a>
+    <a [routerLink]="['/about-us']" [class.active]="isActive('/about-us')" (click)="toggleNavbar()">About Us</a>
+    <a [routerLink]="['/faq-component']" [class.active]="isActive('/faq-component')" (click)="toggleNavbar()">FAQ</a>
+    <a [routerLink]="['/contact-us']" [class.active]="isActive('/contact-us')" (click)="toggleNavbar()">Contact Us</a>
+    <a
+      [routerLink]="['/manage-booking']"
+      *ngIf="isLoggedIn"
+      [class.active]="isActive('/manage-booking')"
+      (click)="toggleNavbar()"
+    >
+      My Bookings
+    </a>
+    <a
+      routerLink="/login"
+      *ngIf="!isLoggedIn"
+      class="login-btn-container"
+      (click)="toggleNavbar()"
+    >
+      <div class="login-btn-text">Login</div>
+    </a>
+    <div class="dropdown" *ngIf="isLoggedIn">
+      <a
+        class="dropdown-toggle"
+        id="navbarDropdown"
+        role="button"
+        (click)="toggleDropdown()"
+      >
+        Hi, {{ bindUserloginname[0]?.first_name }}
+      </a>
+      <div
+        class="dropdown-menu bg-drop"
+        [ngClass]="{ show: dropdownOpen }"
+        aria-labelledby="navbarDropdown"
+      >
+        <div class="dropdown-items-divide-hr"></div>
+        <a class="dropdown-item cur-point" (click)="logoutcustomerhome(); toggleNavbar(); $event.stopPropagation()">
+          <span class="item-text">Logout</span>
+        </a>
+      </div>
+    </div>
+    <span class="active-nav"></span>
+  </nav>
+</div>
